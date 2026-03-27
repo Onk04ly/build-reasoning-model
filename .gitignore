@@ -1,0 +1,20 @@
+# Planning docs (local only) as well as phases also
+.planning/
+.phases/
+
+# the research directory contains a lot of data and intermediate files that we don't want to track
+research/
+
+
+
+# Model outputs
+Build-reasoning-model/outputs/
+Build-reasoning-model/grpo_saved_lora/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# HuggingFace cache
+~/.cache/huggingface/
