@@ -1,0 +1,9 @@
+# Direct dependencies for Build-reasoning-model/Own_reasoning_model_with_GRPO.ipynb
+# Target hardware: Google Colab free tier (T4 GPU, CUDA 12.4)
+# Floor pins used to avoid conflicts with Colab's pre-installed packages
+unsloth>=2025.2.4
+trl>=0.15.0
+vllm>=0.7.2
+torch>=2.5.1
+transformers>=4.47.0
+datasets>=3.0.0
