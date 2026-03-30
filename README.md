@@ -22,14 +22,14 @@ This project trains a reasoning model using **GRPO (Group Relative Policy Optimi
 | Fallback model | `Qwen2.5-Math-1.5B-Instruct` (4-bit) |
 | Quantization | 4-bit (via Unsloth) |
 | Fine-tuning | LoRA |
-| Hardware target | Google Colab Free Tier (T4 GPU, 15GB VRAM) |
+| Hardware target | Google Colab Pro (L4 GPU, 22.5GB VRAM) |
 | Training dataset | GSM8K (grade school math) |
 | Algorithm | GRPO |
 
 **Why Qwen2.5-Math?**
 - Math-specialized pre-training makes it a stronger baseline for GSM8K
 - No Hugging Face license gate (unlike Llama models)
-- 7B fits on a T4 GPU with Unsloth's memory optimizations
+- 7B fits on an L4 GPU with Unsloth's memory optimizations
 - Shows more meaningful GRPO improvement than a general-purpose model on math tasks
 
 ---
@@ -37,8 +37,8 @@ This project trains a reasoning model using **GRPO (Group Relative Policy Optimi
 ## Setup and Installation
 
 **Requirements:**
-- Google Colab free tier (T4 GPU, 15GB VRAM) — recommended
-- Or a local GPU with 15GB+ VRAM
+- Google Colab Pro tier (L4 GPU, 22.5GB VRAM) — recommended (T4's 15GB VRAM is often insufficient)
+- Or a local GPU with 22GB+ VRAM
 
 **Install Dependencies:**
 ```bash
@@ -51,12 +51,13 @@ pip install unsloth vllm
 
 | GPU | VRAM | Recommended Model |
 |---|---|---|
-| Colab T4 (free) | 15GB | Qwen2.5-Math-7B-Instruct (primary) |
-| Colab T4 (free) | 15GB | Qwen2.5-Math-1.5B-Instruct (fallback if OOM) |
+| Colab L4 (Pro) | 22.5GB | Qwen2.5-Math-7B-Instruct (primary) |
+| Colab L4 (Pro) | 22.5GB | Qwen2.5-Math-1.5B-Instruct (fallback if OOM) |
+| Colab T4 (free) | 15GB | Not recommended — 15GB VRAM is often insufficient |
 | RTX 3090 / A100 | 24GB+ | Llama-3.1-8B-Instruct (original) |
 | Local (4GB GPU) | 4GB | Not supported for training — use Colab |
 
-**Practical tip for Colab free tier — add these to your `GRPOConfig` to stay within memory limits:**
+**Practical tip for Colab Pro (L4) — add these to your `GRPOConfig` to stay within memory limits:**
 ```python
 GRPOConfig(
     per_device_train_batch_size = 1,
